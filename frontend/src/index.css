@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Global base styles
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply bg-background text-text-primary;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-text-primary h-screen overflow-hidden;
+    margin: 0;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-light;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent-muted text-accent-foreground;
+  }
+
+  /* Code font */
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+/* ============================================================
+   Component utilities
+   ============================================================ */
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply bg-surface border border-border rounded-2xl shadow-glass;
+    backdrop-filter: blur(12px);
+  }
+
+  /* Accent button */
+  .btn-accent {
+    @apply bg-accent hover:bg-accent-hover text-white font-medium px-4 py-2 rounded-xl
+           transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2
+           focus:ring-accent focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-surface-hover
+           px-3 py-2 rounded-xl transition-all duration-150 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-border;
+  }
+
+  /* Streaming cursor */
+  .streaming-cursor::after {
+    content: '▋';
+    @apply text-accent animate-blink ml-0.5;
+  }
+
+  /* Message bubble animations */
+  .message-appear {
+    @apply animate-slide-up;
+  }
+
+  /* Sidebar session item */
+  .session-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer
+           text-text-secondary text-sm truncate transition-all duration-100
+           hover:bg-surface-hover hover:text-text-primary;
+  }
+  .session-item.active {
+    @apply bg-surface-active text-text-primary border-l-2 border-accent;
+  }
+
+  /* Code block in markdown */
+  .prose-dark pre {
+    @apply bg-background rounded-xl p-4 overflow-x-auto;
+  }
+  .prose-dark code {
+    @apply bg-background px-1.5 py-0.5 rounded text-accent text-sm;
+  }
+  .prose-dark h1, .prose-dark h2, .prose-dark h3 {
+    @apply text-text-primary font-semibold;
+  }
+  .prose-dark p {
+    @apply text-text-secondary leading-relaxed;
+  }
+  .prose-dark ul, .prose-dark ol {
+    @apply text-text-secondary;
+  }
+  .prose-dark blockquote {
+    @apply border-l-4 border-accent pl-4 text-text-secondary italic;
+  }
+  .prose-dark a {
+    @apply text-accent underline;
+  }
+  .prose-dark table {
+    @apply w-full;
+  }
+  .prose-dark th {
+    @apply bg-surface text-text-primary text-left px-3 py-2 text-sm font-semibold;
+  }
+  .prose-dark td {
+    @apply text-text-secondary text-sm px-3 py-2 border-t border-border;
+  }
+  .prose-dark strong {
+    @apply text-text-primary font-semibold;
+  }
+}

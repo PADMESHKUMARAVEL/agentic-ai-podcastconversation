@@ -1,0 +1,6 @@
+"""
+Alembic migration script template.
+
+This file is used by Alembic's script.py.mako template.
+Do not edit — this is a standard template.
+"""
